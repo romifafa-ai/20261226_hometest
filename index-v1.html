@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>좋을 | IT 외주인력 보안관리 플랫폼 J-TOPS</title>
+<meta name="description" content="보안서약서, 작업 PC 통제, 계정 회수, 감사 자료까지. J-TOPS는 용역사업 보안을 한 곳에서 관리하는 플랫폼입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --blue:#00529b; --deep:#063a6b; --sky:#7ccae5; --mist:#e6f3f9; --line:#cfdde7;
+  --ink:#10263b; --sub:#4a6075; --white:#fff;
+  --ok:#1f7a4d; --warn:#b3261e;
+  --skew:-14deg; --wrap:1200px; --pad:clamp(20px,4vw,40px);
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--white);scroll-behavior:smooth;scroll-padding-top:88px}
+body{background:var(--white);color:var(--ink);font:400 17px/1.7 "IBM Plex Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+ul,ol{list-style:none;padding:0}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.wrap{max-width:calc(var(--wrap) + var(--pad)*2);margin-inline:auto;padding-inline:var(--pad)}
+.skip{position:absolute;left:-999px;top:0;background:var(--deep);color:#fff;padding:12px 20px;z-index:50}
+.skip:focus{left:0}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.28;text-wrap:balance}
+h2{font-size:clamp(27px,3.2vw,42px)}
+.lead{color:var(--sub);max-width:36em}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:1.5px solid var(--blue);border-radius:4px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:var(--deep);border-color:var(--deep)}
+.btn-line{background:transparent;color:var(--blue)}
+.btn-line:hover{background:var(--mist);color:var(--deep);border-color:var(--deep)}
+
+/* 상단 */
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:36px;height:76px}
+.top .brand img{height:48px;width:auto}
+.top nav{margin-left:auto}
+.top nav ul{display:flex;gap:30px}
+.top nav a{text-decoration:none;font-weight:500;font-size:16px;padding:10px 0}
+.top nav a:hover{color:var(--blue)}
+.top .btn{min-height:44px;padding:0 20px;font-size:16px}
+.menu{display:none}
+
+/* 첫 화면 */
+.hero{padding-top:clamp(44px,6vw,84px)}
+.hero-copy{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 64px;align-items:end}
+.hero h1{font-size:clamp(34px,5vw,64px);line-height:1.2;letter-spacing:-.045em}
+.hero .lead{font-size:18px}
+.hero-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+
+/* 단계: 로고의 기울어진 조각 */
+.stage{margin-top:clamp(40px,5vw,68px);background:var(--mist)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;transform:translateY(-28px);padding-inline:14px}
+.tile{position:relative;border:0;background:none;min-height:84px;padding:12px 10px 12px 34px;text-align:left;cursor:pointer;isolation:isolate}
+.tile::before{content:"";position:absolute;inset:0;z-index:-1;transform:skewX(var(--skew));background:#bfe3f1;transition:background .2s}
+.tile:nth-child(2)::before{background:#a9d9ec}
+.tile:nth-child(3)::before{background:#93d0e7}
+.tile:nth-child(4)::before{background:var(--sky)}
+.tile:hover::before{background:#5fb6d8}
+.tile[aria-selected=true]::before{background:var(--blue)}
+.tile[aria-selected=true]{color:#fff}
+.tile b{display:block;font-size:21px;font-weight:600;line-height:1.35;letter-spacing:-.03em}
+.tile span{font-size:15px;line-height:1.4}
+.panel{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,4vw,60px);align-items:start;padding-block:20px clamp(48px,6vw,80px)}
+.panel[hidden]{display:none}
+.panel h2{font-size:clamp(24px,2.5vw,33px)}
+.does{margin-top:22px;border-top:1px solid #b5d3e2}
+.does li{padding:14px 0;border-bottom:1px solid #b5d3e2;line-height:1.6}
+.note{margin-top:12px;font-size:14px;color:var(--sub)}
+
+/* 제품 화면 */
+.ui{background:#fff;border:1px solid #9fb8c8;border-radius:6px;overflow:hidden;font-size:14px;line-height:1.45}
+.ui-top{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 16px;background:#2c3e4d;color:#dbe6ee;font-size:13px}
+.ui-top img{height:16px;width:auto;filter:brightness(0) invert(1)}
+.ui-main{display:grid;grid-template-columns:132px minmax(0,1fr)}
+.ui-side{background:#f2f5f7;border-right:1px solid #dfe7ec;padding:12px 0;color:#435666}
+.ui-side li{padding:7px 16px}
+.ui-side .on{color:#fff;background:var(--blue);font-weight:600}
+.ui-body{padding:16px 18px 20px;min-height:398px;min-width:0}
+.ui-title{font-weight:600;font-size:16px;margin-bottom:12px}
+.scroll{overflow-x:auto}
+.ui table{width:100%;border-collapse:collapse;white-space:nowrap}
+.ui th{background:#3c4d5b;color:#fff;font-weight:500;padding:8px 10px;text-align:left}
+.ui td{padding:8px 10px;border-bottom:1px solid #e3eaef}
+.st{font-weight:600}
+.st.ok{color:var(--ok)} .st.no{color:var(--warn)} .st.go{color:var(--blue)}
+.ui tr.hit td{background:#fdf0ef}
+.report{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;margin-bottom:14px;align-items:center}
+.score{display:grid;place-items:center;height:104px;border:7px solid #26323b;border-radius:4px;background:#2c8f58;color:#fff;font-size:46px;font-weight:600;line-height:1}
+.report dl{display:grid;grid-template-columns:86px 1fr;border-top:1px solid #dfe7ec}
+.report dt,.report dd{padding:5px 8px;border-bottom:1px solid #dfe7ec}
+.report dt{background:#f2f5f7}
+.clip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.clip div{border:1px solid #cbd8e0}
+.clip i{display:block;height:58px;background:
+  linear-gradient(#fff,#fff) 14% 28%/46% 52% no-repeat,
+  linear-gradient(#d5e1e9,#d5e1e9) 86% 40%/26% 34% no-repeat,#6d8ba0}
+.clip span{display:block;padding:4px 6px;font-size:13px}
+.clip .rec{border:2px solid var(--warn)}
+.clip .rec span{color:var(--warn);font-weight:600}
+
+section{padding-block:clamp(64px,8vw,112px)}
+.hero,.stage{padding-bottom:0}
+
+/* 고객사 */
+.cust-head{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:end}
+.filter{display:flex;flex-wrap:wrap;gap:6px;margin-top:28px}
+.filter button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:4px;background:#fff;font-size:16px;cursor:pointer}
+.filter button:hover{border-color:var(--blue)}
+.filter button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.logos{display:grid;grid-template-columns:repeat(7,1fr);margin-top:22px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.logos li{display:grid;place-items:center;height:78px;padding:12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:opacity .2s}
+.logos img{max-height:38px;max-width:128px;width:auto;height:auto}
+.logos li.off{opacity:.13}
+
+/* 비교표 */
+.compare{background:var(--deep);color:#fff}
+.compare h2{max-width:18em}
+.compare table{width:100%;margin-top:40px;border-collapse:collapse}
+.compare th,.compare td{padding:20px 24px 20px 0;text-align:left;vertical-align:top;border-bottom:1px solid #2f5c87}
+.compare thead th{font-weight:500;color:#b9dcec;padding-block:12px}
+.compare tbody th{width:22%;font-weight:600;font-size:18px}
+.compare td{width:39%}
+.compare td:nth-child(2){color:#bccddc}
+.compare td:last-child{font-weight:500;font-size:18px}
+
+/* 사례 */
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px;margin-top:36px}
+.cases li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:26px;padding:30px 0;border-top:1px solid var(--line)}
+.cases img{max-height:40px;width:auto;margin-top:2px}
+.cases h3{font-size:20px;line-height:1.45}
+.cases p{margin-top:8px;color:var(--sub)}
+
+/* 구성 */
+.setup{background:var(--mist)}
+.setup-grid{display:grid;grid-template-columns:minmax(0,1fr) 88px minmax(0,1fr);margin-top:40px;align-items:stretch}
+.node{background:#fff;border:1px solid #b5d3e2;padding:28px 30px}
+.node h3{font-size:22px}
+.node p{margin-top:8px;color:var(--sub)}
+.node ul{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-weight:500;color:var(--blue)}
+.wire{display:flex;flex-direction:column;justify-content:center;gap:18px;text-align:center;font-size:14px;line-height:1.3;color:var(--deep)}
+.wire span{position:relative;display:block;padding-bottom:7px;border-bottom:2px solid var(--blue)}
+.wire span::after{content:"";position:absolute;bottom:-6px;right:0;border:5px solid transparent;border-left:9px solid var(--blue);border-right:0}
+.wire span+span::after{right:auto;left:0;border:5px solid transparent;border-right:9px solid var(--blue);border-left:0}
+
+/* 인증 */
+.proof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px 80px}
+.proof h3{font-size:22px;margin-bottom:14px}
+.proof .rows li{padding:14px 0;border-top:1px solid var(--line)}
+.buy li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.buy strong{display:block;font-weight:500}
+.buy span{color:var(--sub);font-variant-numeric:tabular-nums}
+.copy{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:#fff;font-size:15px;white-space:nowrap;cursor:pointer}
+.copy:hover{border-color:var(--blue);color:var(--blue)}
+
+/* 문의 */
+.ask{background:var(--blue);color:#fff}
+.ask .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 80px}
+.ask .lead{color:#d5e9f4;margin-top:14px}
+.ask dl{margin-top:30px;display:grid;grid-template-columns:auto 1fr;gap:8px 24px;font-size:20px}
+.ask dt{color:#d5e9f4}
+.ask dd a{font-weight:600}
+.ask form{display:grid;gap:16px}
+.ask label{display:grid;gap:6px;font-weight:500}
+.ask input,.ask textarea{width:100%;min-height:50px;padding:11px 14px;border:0;border-radius:4px;background:#fff;color:var(--ink)}
+.ask textarea{min-height:112px;resize:vertical}
+.ask .btn{background:var(--sky);border-color:var(--sky);color:#072c50}
+.ask .btn:hover{background:#fff;border-color:#fff}
+.ask form p{font-size:15px;color:#d5e9f4}
+
+footer{padding-block:40px;font-size:15px;color:var(--sub)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center}
+footer img{height:46px;width:auto}
+
+@media (max-width:1020px){
+  .top nav{display:none;position:absolute;left:0;right:0;top:76px;background:#fff;border-bottom:1px solid var(--line);padding:8px var(--pad) 16px}
+  .top nav.open{display:block}
+  .top nav ul{flex-direction:column;gap:0}
+  .top nav a{display:block;padding:12px 0}
+  .top .btn{margin-left:auto}
+  .top .wrap{gap:12px}
+  .menu{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:#fff;cursor:pointer}
+  .panel{grid-template-columns:minmax(0,1fr)}
+  .logos{grid-template-columns:repeat(5,1fr)}
+  .cases{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .top .brand img{height:42px}
+  .hero-copy,.proof,.ask .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero-act .btn{flex:1 1 150px;padding-inline:14px}
+  .tiles{gap:5px;padding-inline:8px}
+  .tile{min-height:58px;padding:8px 4px;text-align:center}
+  .tile b{font-size:18px}
+  .tile span{display:none}
+  .ui-main{grid-template-columns:minmax(0,1fr)}
+  .ui-side{display:none}
+  .ui-body{padding:14px 12px 18px;min-height:0}
+  .ui td,.ui th{padding:8px 7px}
+  .hide-s{display:none}
+  .wrapcell{white-space:normal}
+  .report{grid-template-columns:96px minmax(0,1fr);gap:12px}
+  .score{height:76px;font-size:34px;border-width:5px}
+  .report dl{grid-template-columns:70px 1fr}
+  .clip{grid-template-columns:repeat(2,1fr)}
+  .logos{grid-template-columns:repeat(3,1fr)}
+  .logos li{height:64px;padding:8px}
+  .logos img{max-height:30px;max-width:100%}
+  .logos li.off{display:none}
+  .compare thead{position:absolute;left:-9999px}
+  .compare tr{display:block;padding:18px 0;border-bottom:1px solid #2f5c87}
+  .compare tbody th,.compare td{display:block;width:auto;padding:3px 0;border:0}
+  .compare td::before{content:attr(data-l);display:block;font-size:14px;font-weight:400;color:#b9dcec;margin-top:6px}
+  .cases li{grid-template-columns:minmax(0,1fr);gap:14px}
+  .setup-grid{grid-template-columns:minmax(0,1fr)}
+  .wire{flex-direction:row;padding:14px 0}
+  .wire span{border:0;padding:0}
+  .wire span::after,.wire span+span::after{display:none}
+  .wire span::before{content:"↓ "}
+  .wire span+span::before{content:"↑ "}
+  .stage{margin-top:64px}
+  .ask dl{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#main"><img src="assets/joheul.png" width="670" height="324" alt="주식회사 좋을"></a>
+    <nav id="nav" aria-label="주 메뉴">
+      <ul>
+        <li><a href="#jtops">J-TOPS</a></li>
+        <li><a href="#customers">고객사</a></li>
+        <li><a href="#cases">도입 사례</a></li>
+        <li><a href="#setup">설치 구성</a></li>
+        <li><a href="#proof">인증과 구매</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#ask">도입 문의</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap hero-copy">
+    <h1>외주인력이 들어와서<br>나갈 때까지,<br>보안을 한 곳에서</h1>
+    <div>
+      <p class="lead">J-TOPS는 보안서약서, 작업 PC 통제, 계정 회수, 감사 자료까지 용역사업 보안을 하나로 관리하는 플랫폼입니다.</p>
+      <div class="hero-act">
+        <a class="btn" href="#ask">도입 문의</a>
+        <a class="btn btn-line" href="https://www.joheul.com/_files/ugd/e633f7_b08ea66e8fd9457d86e2c13e5c499ffe.pdf" target="_blank" rel="noopener">제안서 보기</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage" id="jtops">
+    <div class="wrap">
+      <div class="tiles" role="tablist" aria-label="외주인력 관리 단계">
+        <button class="tile" role="tab" id="t1" aria-controls="p1" aria-selected="true"><b>투입</b><span>서류와 교육</span></button>
+        <button class="tile" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><b>작업</b><span>점검과 통제</span></button>
+        <button class="tile" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><b>철수</b><span>계정과 자료 회수</span></button>
+        <button class="tile" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><b>감사</b><span>기록과 증빙</span></button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+        <div>
+          <h2>누가 서약서를 안&nbsp;냈는지 바로 보입니다</h2>
+          <ul class="does">
+            <li>보안서약서와 필수 서류를 사람별로 받고, 빠진 서류를 알려 줍니다.</li>
+            <li>온라인 보안교육과 평가를 진행하고 이수 현황을 확인합니다.</li>
+            <li>서약서를 등록하기 전까지 작업 PC 화면을 잠글 수 있습니다.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="ui">
+            <div class="ui-top"><img src="assets/jtops.png" alt="J-TOPS"><span>보안담당자</span></div>
+            <div class="ui-main">
+              <ul class="ui-side"><li>대시보드</li><li class="on">사업관리</li><li>작업관리</li><li>보안관리</li><li>사용자관리</li></ul>
+              <div class="ui-body">
+                <p class="ui-title">사업 상세: 참여 인력</p>
+                <div class="scroll"><table>
+                  <thead><tr><th>성명</th><th class="hide-s">소속</th><th class="hide-s">투입일</th><th>보안서약서</th><th>보안교육</th></tr></thead>
+                  <tbody>
+                    <tr><td>작업자-01</td><td class="hide-s">협력사 A</td><td class="hide-s">2026-01-05</td><td class="st ok">작성 완료</td><td class="st ok">이수</td></tr>
+                    <tr><td>작업자-02</td><td class="hide-s">협력사 A</td><td class="hide-s">2026-01-05</td><td class="st ok">작성 완료</td><td class="st ok">이수</td></tr>
+                    <tr class="hit"><td>작업자-03</td><td class="hide-s">협력사 A</td><td class="hide-s">2026-01-12</td><td class="st no">미등록</td><td class="st no">미이수</td></tr>
+                    <tr><td>작업자-04</td><td class="hide-s">협력사 B</td><td class="hide-s">2026-01-12</td><td class="st ok">작성 완료</td><td class="st ok">이수</td></tr>
+                    <tr class="hit"><td>작업자-05</td><td class="hide-s">협력사 B</td><td class="hide-s">2026-01-19</td><td class="st ok">작성 완료</td><td class="st no">미이수</td></tr>
+                    <tr><td>작업자-06</td><td class="hide-s">협력사 B</td><td class="hide-s">2026-01-19</td><td class="st ok">작성 완료</td><td class="st ok">이수</td></tr>
+                    <tr><td>작업자-07</td><td class="hide-s">협력사 C</td><td class="hide-s">2026-02-02</td><td class="st ok">작성 완료</td><td class="st ok">이수</td></tr>
+                  </tbody>
+                </table></div>
+              </div>
+            </div>
+          </div>
+          <p class="note">실제 J-TOPS 화면을 바탕으로 다시 그린 예시이며, 데이터는 가상입니다.</p>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+        <div>
+          <h2>매일 손으로 쓰던 점검표를 자동으로 만듭니다</h2>
+          <ul class="does">
+            <li>작업 PC의 보안 상태를 정해진 시간에 점검하고 보고서를 만듭니다.</li>
+            <li>USB, 공유폴더, 프로그램, 화면 캡처, 프린트를 정책에 따라 통제합니다.</li>
+            <li>작업 화면을 실시간으로 확인하고, 정책을 위반하면 알려 줍니다.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="ui">
+            <div class="ui-top"><img src="assets/jtops.png" alt="J-TOPS"><span>보안담당자</span></div>
+            <div class="ui-main">
+              <ul class="ui-side"><li>대시보드</li><li>사업관리</li><li>작업관리</li><li class="on">보안관리</li><li>사용자관리</li></ul>
+              <div class="ui-body">
+                <p class="ui-title">일일보안점검 보고서</p>
+                <div class="report">
+                  <div class="score" role="img" aria-label="점검 점수 76점">76</div>
+                  <dl><dt>작성자</dt><dd>작업자-01</dd><dt>점검일</dt><dd>2026-01-20</dd><dt>대상 PC</dt><dd>DESKTOP-01</dd></dl>
+                </div>
+                <div class="scroll"><table>
+                  <thead><tr><th>자동 점검 항목</th><th>결과</th></tr></thead>
+                  <tbody>
+                    <tr><td class="wrapcell">용역업체 전산망과 기관 전산망의 분리 여부</td><td class="st ok">안전</td></tr>
+                    <tr><td class="wrapcell">P2P, 웹하드, 메신저 등 인터넷 접속 차단 여부</td><td class="st ok">안전</td></tr>
+                    <tr class="hit"><td class="wrapcell">USB 자동실행 여부</td><td class="st no">취약</td></tr>
+                    <tr><td class="wrapcell">비밀번호 및 화면보호기 설정 여부</td><td class="st ok">안전</td></tr>
+                    <tr class="hit"><td class="wrapcell">공유 폴더 설정 해제</td><td class="st no">취약</td></tr>
+                    <tr><td class="wrapcell">백신 자동 업데이트 및 실시간 감시 사용 여부</td><td class="st ok">안전</td></tr>
+                  </tbody>
+                </table></div>
+              </div>
+            </div>
+          </div>
+          <p class="note">실제 J-TOPS 화면을 바탕으로 다시 그린 예시이며, 데이터는 가상입니다. 점검 항목은 일부만 표시했습니다.</p>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+        <div>
+          <h2>떠난 사람의 계정이 남지 않게 합니다</h2>
+          <ul class="does">
+            <li>사업 기간이 끝난 뒤에도 남아 있는 계정과 권한을 찾아냅니다.</li>
+            <li>계정의 신청, 연장, 잠금, 삭제를 한 화면에서 처리합니다.</li>
+            <li>철수용 보안서약서와 PC 포맷 확인서를 받아 보관합니다.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="ui">
+            <div class="ui-top"><img src="assets/jtops.png" alt="J-TOPS"><span>보안담당자</span></div>
+            <div class="ui-main">
+              <ul class="ui-side"><li>대시보드</li><li class="on">사업관리</li><li>작업관리</li><li>보안관리</li><li>사용자관리</li></ul>
+              <div class="ui-body">
+                <p class="ui-title">사업 상세: 사용자 계정 발급 현황</p>
+                <div class="scroll"><table>
+                  <thead><tr><th>성명</th><th>대상 시스템</th><th class="hide-s">망 구분</th><th class="hide-s">사용 종료일</th><th>계정 상태</th></tr></thead>
+                  <tbody>
+                    <tr><td>작업자-01</td><td>그룹웨어</td><td class="hide-s">내부망</td><td class="hide-s">2026-12-31</td><td class="st go">사용 중</td></tr>
+                    <tr><td>작업자-02</td><td>그룹웨어</td><td class="hide-s">내부망</td><td class="hide-s">2026-12-31</td><td class="st go">사용 중</td></tr>
+                    <tr class="hit"><td>작업자-04</td><td>개발 서버</td><td class="hide-s">내부망</td><td class="hide-s">2026-06-30</td><td class="st no">기간 초과</td></tr>
+                    <tr><td>작업자-04</td><td>그룹웨어</td><td class="hide-s">내부망</td><td class="hide-s">2026-06-30</td><td class="st ok">회수 완료</td></tr>
+                    <tr><td>작업자-06</td><td>NAC</td><td class="hide-s">내부망</td><td class="hide-s">2026-06-30</td><td class="st ok">회수 완료</td></tr>
+                    <tr><td>작업자-06</td><td>개발 서버</td><td class="hide-s">공사 인터넷망</td><td class="hide-s">2026-06-30</td><td class="st ok">회수 완료</td></tr>
+                    <tr><td>작업자-07</td><td>NAC</td><td class="hide-s">내부망</td><td class="hide-s">2026-12-31</td><td class="st go">사용 중</td></tr>
+                  </tbody>
+                </table></div>
+              </div>
+            </div>
+          </div>
+          <p class="note">실제 J-TOPS 화면을 바탕으로 다시 그린 예시이며, 데이터는 가상입니다.</p>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+        <div>
+          <h2>언제 무엇을 했는지 기록과 영상으로 남습니다</h2>
+          <ul class="does">
+            <li>작업 로그와 화면 동영상을 함께 남깁니다.</li>
+            <li>사용자, 작업, 단말별로 로그를 찾아 그 시점의 화면을 확인합니다.</li>
+            <li>산출물과 보안서류를 사업 단위로 한 번에 내려받아 제출합니다.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="ui">
+            <div class="ui-top"><img src="assets/jtops.png" alt="J-TOPS"><span>보안담당자</span></div>
+            <div class="ui-main">
+              <ul class="ui-side"><li>대시보드</li><li>사업관리</li><li class="on">작업관리</li><li>보안관리</li><li>사용자관리</li></ul>
+              <div class="ui-body">
+                <p class="ui-title">실시간 작업 감사</p>
+                <div class="clip" aria-hidden="true">
+                  <div><i></i><span>작업자-01</span></div><div class="rec"><i></i><span>작업자-02</span></div><div><i></i><span>작업자-06</span></div><div><i></i><span>작업자-07</span></div>
+                </div>
+                <div class="scroll"><table>
+                  <thead><tr><th>시각</th><th>프로그램</th><th class="hide-s">매체</th><th>문서</th><th>동작</th></tr></thead>
+                  <tbody>
+                    <tr><td>15:32:42</td><td>WINWORD</td><td class="hide-s">USB</td><td>대외비.doc</td><td>실행</td></tr>
+                    <tr><td>15:40:18</td><td>WINWORD</td><td class="hide-s">USB</td><td>대외비.doc</td><td>키 입력</td></tr>
+                    <tr class="hit"><td>15:45:18</td><td>-</td><td class="hide-s">USB</td><td>대외비.doc</td><td class="st no">복사</td></tr>
+                    <tr class="hit"><td>15:50:20</td><td>-</td><td class="hide-s">HDD</td><td>대외비.doc</td><td class="st no">생성</td></tr>
+                    <tr><td>15:55:10</td><td>WINWORD</td><td class="hide-s">USB</td><td>대외비.doc</td><td>출력</td></tr>
+                  </tbody>
+                </table></div>
+              </div>
+            </div>
+          </div>
+          <p class="note">실제 J-TOPS 화면을 바탕으로 다시 그린 예시이며, 데이터는 가상입니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="customers">
+  <div class="wrap">
+    <div class="cust-head">
+      <h2>정부부처부터 국방기관까지,<br>52곳에 공급했습니다</h2>
+      <p class="lead">우리 기관과 비슷한 곳을 골라 보세요.</p>
+    </div>
+    <div class="filter" role="group" aria-label="고객사 분야"></div>
+    <ul class="logos"></ul>
+  </div>
+</section>
+
+<section class="compare">
+  <div class="wrap">
+    <h2>보안감사 증빙 자료를 준비하는&nbsp;데 2~3개월이 걸리고 있다면</h2>
+    <table>
+      <thead><tr><th scope="col">업무</th><th scope="col">지금</th><th scope="col">J-TOPS를 쓰면</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">일일 보안점검</th><td data-l="지금">점검표를 매일 손으로 작성</td><td data-l="J-TOPS를 쓰면">작업 PC를 자동으로 점검하고 보고서 생성</td></tr>
+        <tr><th scope="row">보안서류와 산출물</th><td data-l="지금">담당자마다 따로 보관해 빠진 서류를 늦게 발견</td><td data-l="J-TOPS를 쓰면">사업 단계별로 모으고, 빠지면 알림</td></tr>
+        <tr><th scope="row">계정과 권한</th><td data-l="지금">철수한 인력의 계정이 남아 있어도 알기 어려움</td><td data-l="J-TOPS를 쓰면">사업 기간이 지난 계정을 바로 확인</td></tr>
+        <tr><th scope="row">사고 원인 파악</th><td data-l="지금">여러 시스템의 기록을 따로 확인</td><td data-l="J-TOPS를 쓰면">작업 로그와 화면 영상으로 추적</td></tr>
+        <tr><th scope="row">감사 자료 제출</th><td data-l="지금">사업별로 자료를 다시 수집</td><td data-l="J-TOPS를 쓰면">사업 단위로 한 번에 내려받기</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="wrap">
+    <h2>이렇게 쓰고 있습니다</h2>
+    <ul class="cases">
+      <li><img src="assets/logos/komir.png" alt="한국광해광업공단"><div><h3>서울의 작업 PC를 원주 본사에서 확인</h3><p>외주인력 관리 지원 시스템을 구축하고, 떨어져 있는 단말을 본사에서 모니터링합니다.</p></div></li>
+      <li><img src="assets/logos/kdhc.png" alt="한국지역난방공사"><div><h3>PM이 관리하고 보안팀이 상시 감사</h3><p>아웃소싱 운영의 보안관리를 강화하고, 협력업체 관리와 보안의식을 함께 높였습니다.</p></div></li>
+      <li><img src="assets/logos/knoc.png" alt="한국석유공사"><div><h3>내부망 작업을 관제실에서 상시 모니터링</h3><p>내부망 작업에 대한 보안관리 체계를 강화하고 IT 외주관리 체계를 세웠습니다.</p></div></li>
+      <li><img src="assets/logos/kcomwel.png" alt="근로복지공단"><div><h3>전국에 흩어진 정보화사업 현황을 한눈에</h3><p>PM이 직접 보안지수를 관리하고, 보안팀은 감사 근거를 확보합니다.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="setup" id="setup">
+  <div class="wrap">
+    <h2>관리 서버 하나와 작업 PC용 에이전트로 시작합니다</h2>
+    <div class="setup-grid">
+      <div class="node"><h3>관리 서버</h3><p>사업과 참여 인력을 등록하고, 작업 통제와 감사 정책을 정합니다.</p><ul><li>인사 DB 연동</li><li>AD 연동</li><li>NAC 연동</li></ul></div>
+      <div class="wire"><span>정책 전달</span><span>작업 로그</span></div>
+      <div class="node"><h3>작업 PC 에이전트</h3><p>정해진 정책을 작업 PC에 적용하고, 작업 기록을 서버로 보냅니다.</p><ul><li>본사</li><li>지사</li><li>재택과 원격</li><li>외부 개발 사업장</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap proof">
+    <h2>인증받은 제품을<br>나라장터에서 바로 구매하세요</h2>
+    <p class="lead" style="align-self:end">J-TOPS v2.0은 GS인증 1등급을 받았고, 조달청 나라장터에 등록되어 있습니다.</p>
+    <div>
+      <h3>인증과 특허</h3>
+      <ul class="rows">
+        <li>GS인증 1등급, J-TOPS v2.0</li>
+        <li>특허: 에이전트 기반 접근제어 관리 시스템</li>
+        <li>특허: 인증 시스템 및 방법</li>
+        <li>특허: 보안 시스템, 이를 위한 단말기 및 보안 방법</li>
+        <li>특허: 데이터 보안장치, 이를 구비하는 단말기 및 데이터 보안 방법</li>
+      </ul>
+    </div>
+    <div>
+      <h3>나라장터 물품식별번호</h3>
+      <ul class="buy">
+        <li><div><strong>J-TOPS v2.0 Enterprise Edition</strong><span>23185523</span></div><button class="copy" type="button" data-n="23185523">번호 복사</button></li>
+        <li><div><strong>J-TOPS v2.0 Standard Edition</strong><span>24231477</span></div><button class="copy" type="button" data-n="24231477">번호 복사</button></li>
+        <li><div><strong>J-TOPS v2.0 10 CAL</strong><span>23185522</span></div><button class="copy" type="button" data-n="23185522">번호 복사</button></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="ask" id="ask">
+  <div class="wrap">
+    <div>
+      <h2>외주인력이 몇&nbsp;명인지부터 알려 주세요</h2>
+      <p class="lead">사업 규모와 작업 환경에 맞는 구성을 안내해 드립니다.</p>
+      <dl><dt>전화</dt><dd><a href="tel:02-6957-1919">02-6957-1919</a></dd><dt>메일</dt><dd><a href="mailto:support@joheul.com">support@joheul.com</a></dd></dl>
+    </div>
+    <form id="form">
+      <label>기관 또는 회사명<input name="org" required autocomplete="organization"></label>
+      <label>연락처<input name="tel" required autocomplete="tel" inputmode="tel"></label>
+      <label>문의 내용<textarea name="msg" required placeholder="예: 외주인력 약 50명, 본사와 지사 2곳에서 작업"></textarea></label>
+      <button class="btn" type="submit">메일로 문의 작성</button>
+      <p role="status" id="formnote">누르면 사용하시는 메일 프로그램이 열립니다. 내용을 확인한 뒤 보내 주세요.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/joheul.png" width="670" height="324" alt="주식회사 좋을">
+    <div>
+      <p>서울특별시 강서구 양천로 551-24, 911호 (가양동, 한화비즈메트로 2차)</p>
+      <p>전화 02-6957-1919, 팩스 02-6957-1912, 메일 support@joheul.com</p>
+    </div>
+    <a href="https://www.joheul.com/news">좋을 소식</a>
+  </div>
+</footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+// 메뉴
+const menu=$('.menu'), nav=$('#nav');
+const setNav=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);menu.textContent=o?'닫기':'메뉴'};
+menu.onclick=()=>setNav(!nav.classList.contains('open'));
+nav.onclick=e=>e.target.closest('a')&&setNav(false);
+
+// 단계 전환
+const tabs=$$('.tile');
+const pick=(t,focus)=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$('#'+x.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus()};
+tabs.forEach((t,i)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{
+  const n={ArrowRight:(i+1)%4,ArrowLeft:(i+3)%4,Home:0,End:3}[e.key];
+  if(n!==undefined){e.preventDefault();pick(tabs[n],true)}}});
+
+// 고객사
+const data={
+ '정부부처':{msit:'과학기술정보통신부',moel:'고용노동부',mcst:'문화체육관광부',moj:'법무부',mpva:'국가보훈부',opm:'국무조정실'},
+ '국방기관':{jcs:'합동참모본부',dtaq:'국방기술품질원',krit:'국방기술진흥연구소'},
+ '공기업':{lh:'한국토지주택공사',knoc:'한국석유공사',kogas:'한국가스공사',kgt:'한국가스기술공사',ex:'한국도로공사',kac:'한국공항공사',kwater:'한국수자원공사',kto:'한국관광공사',hf:'한국주택금융공사',kdhc:'한국지역난방공사',krc:'한국농어촌공사',komipo:'한국중부발전',koen:'한국남동발전',sr:'SR',kamco:'한국자산관리공사'},
+ '공공기관':{nps:'국민연금공단',posa:'우정사업정보센터',keris:'한국교육학술정보원',nrf:'한국연구재단',koti:'한국교통연구원',kcomwel:'근로복지공단',komir:'한국광해광업공단',kfi:'한국소방산업기술원',keit:'한국산업기술평가관리원',kisti:'한국과학기술정보연구원',kei:'한국환경연구원',whr:'한국여성인권진흥원',kofac:'한국과학창의재단',hrdk:'한국산업인력공단'},
+ '지자체':{gm:'광명시',sto:'서울관광재단',sit:'서울기술연구원'},
+ '의료기관':{nmc:'국립중앙의료원',kcch:'원자력병원',cau:'중앙대학교병원',konkuk:'건국대학교병원',myongji:'명지성모병원'},
+ '일반기업':{kb:'KB생명보험',monami:'모나미',nextin:'넥스틴솔루션',cj:'CJ대한통운',jeju:'제주은행',kyochon:'교촌에프앤비'}
+};
+const logos=$('.logos'), filter=$('.filter');
+for(const [g,o] of Object.entries(data)) for(const [k,n] of Object.entries(o))
+  logos.insertAdjacentHTML('beforeend',`<li data-g="${g}"><img src="assets/logos/${k}.png" alt="${n}" loading="lazy"></li>`);
+['전체',...Object.keys(data)].forEach((g,i)=>{
+  const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',!i);
+  b.textContent=i?`${g} ${Object.keys(data[g]).length}`:g;
+  b.onclick=()=>{$$('button',filter).forEach(x=>x.setAttribute('aria-pressed',x===b));
+    $$('li',logos).forEach(l=>{const off=i>0&&l.dataset.g!==g;l.classList.toggle('off',off);l.toggleAttribute('aria-hidden',off)})};
+  filter.append(b)});
+
+// 번호 복사
+$$('.copy').forEach(b=>b.onclick=async()=>{
+  try{await navigator.clipboard.writeText(b.dataset.n);b.textContent='복사했습니다'}
+  catch{b.textContent='직접 복사해 주세요'}
+  setTimeout(()=>b.textContent='번호 복사',2000)});
+
+// 문의: 서버 없이 메일 프로그램으로 연결
+$('#form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+  location.href='mailto:support@joheul.com?subject='+encodeURIComponent(`[도입 문의] ${f.get('org')}`)+'&body='+encodeURIComponent(`기관/회사명: ${f.get('org')}\n연락처: ${f.get('tel')}\n\n${f.get('msg')}`);
+  $('#formnote').textContent='메일 프로그램이 열리지 않으면 support@joheul.com으로 보내 주세요.'};
+</script>
+</body>
+</html>
